@@ -1,0 +1,44 @@
+<html>
+<body>
+Reports log statements that write personal data or secrets, for example
+<code>log.info("login " + password)</code>, <code>log.debug("user {}", user.getEmail())</code> or
+<code>log.warn("token={}", accessToken)</code>.
+Checked loggers: SLF4J (including Lombok's <code>@Slf4j</code>), Log4j 2, Apache Commons Logging and
+<code>java.util.logging</code>.
+<p>
+    A variable, field or accessor is reported when its name ends in a sensitive term such as
+    <code>password</code>, <code>secret</code>, <code>apiKey</code>, <code>accessToken</code>,
+    <code>email</code>, <code>phoneNumber</code>, <code>dateOfBirth</code>, <code>iban</code> or
+    <code>creditCardNumber</code>. Matching uses whole words, so <code>passwordEncoder</code>,
+    <code>tokenCount</code> and <code>username</code> are not reported. Names with a redaction marker such as
+    <code>maskedEmail</code> or <code>hashedPassword</code> are not reported either. Arguments wrapped in a call
+    (<code>mask(password)</code>) are not inspected.
+</p>
+<p>
+    A whole object is reported too, as in <code>log.info("{}", user)</code>, when the <code>toString()</code> of its
+    class prints a sensitive field. This is detected for an explicit <code>toString()</code> that references the
+    field, for Lombok <code>@Data</code>, <code>@Value</code> and <code>@ToString</code> (honouring
+    <code>@ToString.Exclude</code>, <code>@ToString.Include</code> and <code>onlyExplicitlyIncluded</code>) and for
+    records. A class without its own <code>toString()</code> is not reported, and an inherited
+    <code>toString()</code> is not followed. For Lombok classes a second quick-fix adds
+    <code>@ToString.Exclude</code> to the field.
+</p>
+<p>
+    Why it matters at runtime: log files are copied to log aggregators, backups and support tickets, are readable
+    by many more people than the database, and are rarely deleted on request. A leaked password or token can be
+    used directly. Personal data in logs violates the GDPR (DSGVO) principles of data minimisation and storage
+    limitation (Art. 5) and the duty to secure processing (Art. 32), and makes erasure requests (Art. 17) hard to honour.
+</p>
+<p>
+    Fix: remove the value from the message, log a non-identifying key such as a user id, or mask it.
+    A quick-fix replaces the argument with <code>"[REDACTED]"</code>.
+</p>
+<pre>
+// Bad
+log.info("login failed for {} with password {}", email, password);
+
+// Good
+log.info("login failed for user id {}", userId);
+</pre>
+</body>
+</html>

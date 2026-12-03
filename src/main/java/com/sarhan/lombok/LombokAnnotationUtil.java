@@ -170,6 +170,28 @@ public final class LombokAnnotationUtil {
         return findAnnotation(aClass, "lombok.ToString", "ToString") != null;
     }
 
+    public static boolean hasToStringExclude(@Nullable PsiModifierList modifiers) {
+        return hasNestedToStringAnnotation(modifiers, "Exclude");
+    }
+
+    public static boolean hasToStringInclude(@Nullable PsiModifierList modifiers) {
+        return hasNestedToStringAnnotation(modifiers, "Include");
+    }
+
+    // Accepts the resolved "lombok.ToString.X" and the unresolved "ToString.X" (no Lombok on classpath).
+    private static boolean hasNestedToStringAnnotation(@Nullable PsiModifierList modifiers, @NotNull String nested) {
+        if (modifiers == null) {
+            return false;
+        }
+        for (PsiAnnotation annotation : modifiers.getAnnotations()) {
+            String qName = annotation.getQualifiedName();
+            if (("lombok.ToString." + nested).equals(qName) || ("ToString." + nested).equals(qName)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static boolean hasGetter(@Nullable PsiElement element) {
         if (element instanceof PsiField field) {
             PsiModifierList modifiers = field.getModifierList();

@@ -67,6 +67,7 @@ public final class SpringBuddySettingsUtil {
             new InspectionGroup("spring-boot 2 -> 3 migration", "spring-boot 2 -> 3 migration", "spring-boot 2 -> 3 migration"),
             new InspectionGroup(MIGRATION_GROUP_ID, MIGRATION_GROUP_ID, MIGRATION_GROUP_ID),
             new InspectionGroup("async-concurrency", "Async / concurrency", "Async / concurrency"),
+            new InspectionGroup("privacy", "Privacy (DSGVO)", "Privacy (DSGVO)"),
             new InspectionGroup(ARCHITECTURE_GROUP_ID, "Architecture", "Architecture"));
 
     private SpringBuddySettingsUtil() {
