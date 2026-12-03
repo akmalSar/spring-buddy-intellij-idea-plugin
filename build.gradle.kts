@@ -78,6 +78,7 @@ intellijPlatform {
               <li>Logging a whole object, as in <code>log.info("{}", user)</code>, is reported when the class's <code>toString()</code> prints a sensitive field: an explicit <code>toString()</code>, Lombok <code>@Data</code>/<code>@Value</code>/<code>@ToString</code> without <code>@ToString.Exclude</code>, or a record component. Classes that keep <code>Object.toString()</code> are not reported.</li>
               <li>Quick fixes: replace the argument with <code>"[REDACTED]"</code>, or, when Lombok generates the <code>toString()</code>, add <code>@ToString.Exclude</code> to the field.</li>
               <li>The inspection is ERROR level and on by default, so its findings block the Spring Buddy pre-commit check.</li>
+              <li><b>Fixed a false-positive ERROR in <code>SpringScheduledWithoutEnableScheduling</code>:</b> <code>@EnableScheduling</code> on a nested <code>@Configuration</code> class, such as a <code>static class</code> inside another configuration, was not found, so <code>@Scheduled</code> methods were reported although scheduling was enabled. Nested classes are now searched too.</li>
             </ul>
             <h3>1.0.15</h3>
             <ul>

@@ -108,11 +108,18 @@ public class SpringScheduledWithoutEnableSchedulingInspection extends AbstractBa
         for (VirtualFile file : files) {
             if (psiManager.findFile(file) instanceof PsiJavaFile javaFile) {
                 for (PsiClass psiClass : javaFile.getClasses()) {
-                    classes.add(psiClass);
+                    addWithInnerClasses(psiClass, classes);
                 }
             }
         }
         return classes;
+    }
+
+    private static void addWithInnerClasses(PsiClass psiClass, List<PsiClass> classes) {
+        classes.add(psiClass);
+        for (PsiClass inner : psiClass.getInnerClasses()) {
+            addWithInnerClasses(inner, classes);
+        }
     }
 
     private static PsiAnnotation findAnnotation(PsiModifierList modifiers, String shortName) {
