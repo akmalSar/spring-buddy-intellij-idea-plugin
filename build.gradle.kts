@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "com.sarhan.springformat"
-version = "1.0.15"
+version = "1.0.16"
 
 repositories {
     mavenCentral()
@@ -44,7 +44,7 @@ dependencies {
 intellijPlatform {
     pluginConfiguration {
         name = "Spring Buddy"
-        version = "1.0.15"
+        version = "1.0.16"
         description = """
             <h2>Make invisible Spring runtime behavior visible.</h2>
               <p>
@@ -72,6 +72,14 @@ intellijPlatform {
               </p>
         """.trimIndent()
         changeNotes = """
+            <h3>1.0.16</h3>
+            <ul>
+              <li><b>New category: Privacy (DSGVO).</b> The new ERROR-level inspection <code>SpringLogSensitiveData</code> reports log calls that write personal data or secrets. An argument is reported when its variable, field or getter name ends in a sensitive word such as <code>password</code>, <code>apiKey</code>, <code>accessToken</code>, <code>email</code>, <code>phoneNumber</code>, <code>dateOfBirth</code> or <code>iban</code>. Whole words are matched, so <code>passwordEncoder</code>, <code>tokenCount</code>, <code>username</code> and <code>maskedEmail</code> are not reported. Covers SLF4J, Lombok <code>@Slf4j</code>, Log4j 2, Commons Logging and <code>java.util.logging</code>.</li>
+              <li>Logging a whole object, as in <code>log.info("{}", user)</code>, is reported when the class's <code>toString()</code> prints a sensitive field: an explicit <code>toString()</code>, Lombok <code>@Data</code>/<code>@Value</code>/<code>@ToString</code> without <code>@ToString.Exclude</code>, or a record component. Classes that keep <code>Object.toString()</code> are not reported.</li>
+              <li>Quick fixes: replace the argument with <code>"[REDACTED]"</code>, or, when Lombok generates the <code>toString()</code>, add <code>@ToString.Exclude</code> to the field.</li>
+              <li>The inspection is ERROR level and on by default, so its findings block the Spring Buddy pre-commit check.</li>
+              <li><b>Fixed a false-positive ERROR in <code>SpringScheduledWithoutEnableScheduling</code>:</b> <code>@EnableScheduling</code> on a nested <code>@Configuration</code> class, such as a <code>static class</code> inside another configuration, was not found, so <code>@Scheduled</code> methods were reported although scheduling was enabled. Nested classes are now searched too.</li>
+            </ul>
             <h3>1.0.15</h3>
             <ul>
               <li><b>New: architecture rules.</b> Put a <code>.spring-buddy/architecture.json</code> file in the project root to define layers (package patterns such as <code>com.acme.domain..</code> or <code>regex:...</code>) and rules such as "domain must not depend on web". Every reference that resolves to a forbidden type is reported: imports, including wildcard imports, fully-qualified names, annotations, field, parameter, return and generic types, and <code>extends</code>/<code>implements</code>. Unresolved types are never reported. Each rule sets its own severity, and ERROR findings block the Spring Buddy pre-commit check.</li>

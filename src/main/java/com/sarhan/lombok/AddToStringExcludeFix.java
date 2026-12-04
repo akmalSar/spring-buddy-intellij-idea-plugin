@@ -39,7 +39,7 @@ public class AddToStringExcludeFix implements LocalQuickFix {
             return null;
         }
         for (PsiField field : psiClass.getFields()) {
-            if (!field.isPhysical() || hasToStringExclude(field.getModifierList())) {
+            if (!field.isPhysical() || LombokAnnotationUtil.hasToStringExclude(field.getModifierList())) {
                 continue;
             }
             String typeName = field.getType().getPresentableText();
@@ -50,19 +50,6 @@ public class AddToStringExcludeFix implements LocalQuickFix {
             }
         }
         return null;
-    }
-
-    private static boolean hasToStringExclude(PsiModifierList modifiers) {
-        if (modifiers == null) {
-            return false;
-        }
-        for (PsiAnnotation annotation : modifiers.getAnnotations()) {
-            String qName = annotation.getQualifiedName();
-            if ("lombok.ToString.Exclude".equals(qName) || "ToString.Exclude".equals(qName)) {
-                return true;
-            }
-        }
-        return false;
     }
 
     @Override
@@ -95,7 +82,7 @@ public class AddToStringExcludeFix implements LocalQuickFix {
             return;
         }
         PsiModifierList fieldModifiers = field.getModifierList();
-        if ((fieldModifiers == null) || hasToStringExclude(fieldModifiers)) {
+        if ((fieldModifiers == null) || LombokAnnotationUtil.hasToStringExclude(fieldModifiers)) {
             return;
         }
 

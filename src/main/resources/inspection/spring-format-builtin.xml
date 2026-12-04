@@ -113,6 +113,7 @@
     <inspection_tool class="SpringEventListenerSwallowsException" enabled="true" level="ERROR"
                      enabled_by_default="true" groups="async-concurrency"/>
     <inspection_tool class="SpringExceptionLoggedAndRethrown" enabled="true" level="WARNING" enabled_by_default="true" groups="misc"/>
+    <inspection_tool class="SpringLogSensitiveData" enabled="true" level="ERROR" enabled_by_default="true" groups="privacy"/>
     <inspection_tool class="SpringFinalClass" enabled="true" level="WARNING" enabled_by_default="true" groups="spring-javaformat"/>
     <inspection_tool class="SpringImportOrder" enabled="true" level="WARNING" enabled_by_default="true" groups="spring-javaformat"/>
     <inspection_tool class="SpringInterfaceIsType" enabled="true" level="WARNING" enabled_by_default="true" groups="spring-javaformat"/>

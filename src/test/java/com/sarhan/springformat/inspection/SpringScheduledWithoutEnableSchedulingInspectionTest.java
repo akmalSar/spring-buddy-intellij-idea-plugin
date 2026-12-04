@@ -60,4 +60,26 @@ public class SpringScheduledWithoutEnableSchedulingInspectionTest extends BasePl
                 """);
         this.myFixture.checkHighlighting(false, false, true, true);
     }
+
+    public void testDoesNotReportWhenEnableSchedulingOnNestedConfiguration() {
+        this.myFixture.enableInspections(new SpringScheduledWithoutEnableSchedulingInspection());
+        this.myFixture.configureByText("SchedulingConfig.java", """
+                @interface Configuration { }
+                @interface EnableScheduling { }
+                @Configuration
+                class SchedulingConfig {
+                    @Configuration
+                    @EnableScheduling
+                    static class Enabled { }
+                }
+                """);
+        this.myFixture.configureByText("Jobs.java", """
+                @interface Scheduled { long fixedRate() default -1; }
+                class Jobs {
+                    @Scheduled(fixedRate = 1000)
+                    void work() { }
+                }
+                """);
+        this.myFixture.checkHighlighting(false, false, true, true);
+    }
 }

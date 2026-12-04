@@ -370,6 +370,7 @@ h2 .count {
 <a href="#spring-2-3-migration">spring 2 -&gt; 3 migration<span class="nav-count">60</span></a>
 <a href="#spring-boot-4-migration">spring 3 -&gt; 4 migration<span class="nav-count">34</span></a>
 <a href="#pitfalls">Pitfalls<span class="nav-count">105</span></a>
+<a href="#privacy">Privacy (DSGVO)<span class="nav-count">1</span></a>
 <a href="#spring-framework">Spring Framework<span class="nav-count">11</span></a>
 <a href="#spring-javaformat">Spring Java Format<span class="nav-count">59</span></a>
 </div>
@@ -381,10 +382,10 @@ h2 .count {
 </div>
 
 <div class="stat-row">
-<div class="stat" data-filter="error" onclick="applyFilter('error')" style="cursor:pointer;"><strong>126</strong><span>ERROR</span></div>
+<div class="stat" data-filter="error" onclick="applyFilter('error')" style="cursor:pointer;"><strong>127</strong><span>ERROR</span></div>
 <div class="stat" data-filter="warning" onclick="applyFilter('warning')" style="cursor:pointer;"><strong>235</strong><span>WARNING</span></div>
 <div class="stat" data-filter="weak" onclick="applyFilter('weak')" style="cursor:pointer;"><strong>9</strong><span>WEAK WARNING</span></div>
-<div class="stat" data-filter="all" onclick="applyFilter('all')" style="cursor:pointer;"><strong>370</strong><span>Total Inspections</span></div>
+<div class="stat" data-filter="all" onclick="applyFilter('all')" style="cursor:pointer;"><strong>371</strong><span>Total Inspections</span></div>
 </div>
 <div id="filter-indicator" style="display:none; margin-bottom:20px; color:var(--muted); font-size:15px; font-weight:600;"></div>
 
@@ -1606,6 +1607,18 @@ h2 .count {
 <div class="class-name">SpringValueHardcodedSecretInspection</div>
 <div class="display-name">Hardcoded secret in @Value field<span class="badge red">ERROR</span></div>
 <div class="description">Detects @Value annotations on fields named like secrets/passwords/tokens/apiKeys that contain a hardcoded string literal instead of a property placeholder. Hardcoded credentials in source code are a security vulnerability.</div>
+</article>
+</div>
+</div>
+
+<div class="category-section">
+<div class="eyebrow pitfalls">Privacy (DSGVO)</div>
+<h2 id="privacy">Privacy (DSGVO)<span class="count">1 inspections</span></h2>
+<div class="grid-list">
+<article class="card" data-level="error">
+<div class="class-name">SpringLogSensitiveDataInspection</div>
+<div class="display-name">Personal data or secret written to log (DSGVO/GDPR)<span class="badge red">ERROR</span><span class="badge fix">FIX</span></div>
+<div class="description">SpringLogSensitiveData: an SLF4J, Lombok, Log4j2, Commons Logging or java.util.logging call whose argument is a password, token, API key, email, phone number, IBAN, date of birth or similar personal identifier, matched by the variable, field or getter name. Also flags logging a whole object (<pre class="code"> log.info("{}", user)</pre>) whose <pre class="code"> toString()</pre> prints such a field: an explicit <pre class="code"> toString()</pre>, Lombok <pre class="code"> @Data</pre>/<pre class="code"> @Value</pre>/<pre class="code"> @ToString</pre> without <pre class="code"> @ToString.Exclude</pre>, or a record component. Log files are shipped, indexed and retained outside the access controls of the database, which breaks DSGVO/GDPR data minimisation and leaks credentials. Wrap the value in a masking call or drop it. Quick-fixes replace the argument with <pre class="code"> "[REDACTED]"</pre> or, for Lombok-generated <pre class="code"> toString()</pre>, add <pre class="code"> @ToString.Exclude</pre> to the field.</div>
 </article>
 </div>
 </div>

@@ -565,6 +565,18 @@
                 implementationClass="com.sarhan.springformat.inspection.SpringExceptionLoggedAndRethrownInspection"
         />
 
+        <!-- SpringLogSensitiveData: log call writes personal data or a secret (DSGVO/GDPR) -->
+        <localInspection
+                language="JAVA"
+                shortName="SpringLogSensitiveData"
+                displayName="Personal data or secret written to log (DSGVO/GDPR)"
+                groupName="Privacy (DSGVO)"
+                groupPath="Spring Buddy"
+                enabledByDefault="true"
+                level="ERROR"
+                implementationClass="com.sarhan.springformat.inspection.SpringLogSensitiveDataInspection"
+        />
+
         <localInspection language="JAVA" shortName="SpringAssertJEmptyStringMatcher"
                          displayName="Use AssertJ isEmpty() for empty strings" groupName="AssertJ"
                          groupPath="Spring Buddy,1. spring-javaformat" enabledByDefault="true" level="WARNING"
